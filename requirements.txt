@@ -1,0 +1,44 @@
+# Trimmed dependency set for this machine (single 8GB laptop GPU).
+# Derived from environment.yaml, dropping packages only needed for
+# baselines/envs we are not using: TensorFlow, JAX/Flax/Optax, robosuite,
+# robomimic, pybullet, bddl (iGibson/BEHAVIOR), and the PyFlex/deformable
+# stack (which additionally requires Docker).
+#
+# Covers: core training/planning loop + wall and pusht envs.
+# See requirements-pointmaze.txt for the extra (fragile, best-effort)
+# d4rl / mujoco-py toolchain needed only by the point_maze env.
+
+--extra-index-url https://download.pytorch.org/whl/cu121
+
+torch==2.3.0
+torchvision==0.18.0
+
+numpy<2
+scipy
+scikit-image
+opencv-python
+pillow
+imageio
+imageio-ffmpeg
+moviepy
+matplotlib
+
+hydra-core==1.2.0
+omegaconf==2.3.0
+hydra-submitit-launcher==1.2.0
+submitit
+
+einops
+decord
+tqdm
+pyyaml
+wandb
+tensorboardX
+psutil
+cloudpickle
+accelerate
+
+gym==0.23.1
+pygame
+pymunk
+shapely

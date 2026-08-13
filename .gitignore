@@ -2,3 +2,9 @@ __pycache__
 *.pyc
 outputs
 plan_outputs
+
+# local machine setup - not portable / not meant for version control
+.venv
+data/
+logs/
+wandb/

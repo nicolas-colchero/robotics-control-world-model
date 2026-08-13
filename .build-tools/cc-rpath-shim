@@ -1,0 +1,12 @@
+#!/bin/bash
+# Old distutils passes bare "-R<dir>" for rpath; modern GCC dropped that alias.
+# Rewrite it to "-Wl,-rpath,<dir>" and forward everything else to real gcc.
+args=()
+for a in "$@"; do
+  if [[ "$a" == -R/* ]]; then
+    args+=("-Wl,-rpath,${a#-R}")
+  else
+    args+=("$a")
+  fi
+done
+exec /usr/bin/gcc "${args[@]}"
